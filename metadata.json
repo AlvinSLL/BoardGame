@@ -1,0 +1,5 @@
+{
+  "name": "Treasure Adventure Classroom",
+  "description": "A configurable, offline-ready board game for English classrooms. Features customizable teams, dynamic board generation, and interactive event tiles.",
+  "requestFramePermissions": []
+}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Treasure Adventure Board Game</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['ui-rounded', 'system-ui', 'sans-serif'], // Friendly rounded font if available
+            },
+            colors: {
+              ocean: {
+                300: '#4ecdc4',
+                500: '#2cb5e8',
+                800: '#1a759f',
+              },
+              wood: {
+                100: '#f7e1b5',
+                200: '#eecfa1',
+                400: '#d4a373',
+                600: '#b07d62',
+                800: '#8b4513', // SaddleBrown
+                900: '#5e3023',
+              },
+              gold: {
+                400: '#ffd700',
+                600: '#d4af37',
+              }
+            },
+            boxShadow: {
+              'cartoon': '0 4px 0 rgba(0,0,0,0.2)',
+              'cartoon-hover': '0 6px 0 rgba(0,0,0,0.2)',
+              'cartoon-active': '0 0 0 rgba(0,0,0,0.2)',
+            },
+            animation: {
+              'shake': 'shake 0.5s cubic-bezier(.36,.07,.19,.97) both',
+              'pop': 'pop 0.3s ease-out forwards',
+              'jump': 'jump 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards', // Bounce effect
+              'float': 'float 3s ease-in-out infinite',
+              'bounce-small': 'bounce-small 2s infinite',
+            },
+            keyframes: {
+              shake: {
+                '10%, 90%': { transform: 'translate3d(-1px, 0, 0)' },
+                '20%, 80%': { transform: 'translate3d(2px, 0, 0)' },
+                '30%, 50%, 70%': { transform: 'translate3d(-4px, 0, 0)' },
+                '40%, 60%': { transform: 'translate3d(4px, 0, 0)' }
+              },
+              pop: {
+                '0%': { transform: 'scale(0.8)', opacity: '0' },
+                '100%': { transform: 'scale(1)', opacity: '1' }
+              },
+              jump: {
+                '0%': { transform: 'translateY(0) scale(1)' },
+                '50%': { transform: 'translateY(-12px) scale(1.1)' },
+                '100%': { transform: 'translateY(0) scale(1)' }
+              },
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-5px)' },
+              },
+              'bounce-small': {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-3px)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      html, body {
+        height: 100%;
+        overflow: hidden;
+        /* Prevent pull-to-refresh on mobile */
+        overscroll-behavior: none;
+        touch-action: manipulation;
+      }
+      #root {
+        height: 100%;
+      }
+      /* Custom Scrollbar for the log */
+      .game-log::-webkit-scrollbar {
+        width: 10px;
+      }
+      .game-log::-webkit-scrollbar-track {
+        background: #eecfa1;
+        border-radius: 5px;
+        border: 2px solid #8b4513;
+      }
+      .game-log::-webkit-scrollbar-thumb {
+        background: #8b4513;
+        border-radius: 5px;
+      }
+      .game-log::-webkit-scrollbar-thumb:hover {
+        background: #5e3023;
+      }
+      
+      /* Ocean Pattern Background */
+      body {
+        background-color: #2cb5e8;
+        background-image: 
+          radial-gradient(circle at 20% 20%, rgba(255,255,255,0.2) 2px, transparent 2px),
+          radial-gradient(circle at 80% 60%, rgba(255,255,255,0.2) 3px, transparent 3px);
+        background-size: 100px 100px;
+      }
+
+      /* Wood Texture Class */
+      .bg-wood-texture {
+        background-color: #8b4513;
+        background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 2px, transparent 2px, transparent 8px);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "canvas-confetti": "https://esm.sh/canvas-confetti@^1.9.4"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
